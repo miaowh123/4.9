@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <title>手机版算法拼凑题：十进制转八进制</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #eef2f7;
+      font-family: "Microsoft YaHei", Arial, sans-serif;
+      color: #1f2937;
+      touch-action: manipulation;
+    }
+
+    body {
+      padding: 10px;
+    }
+
+    .app {
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 18px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .title {
+      font-size: 20px;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+
+    .desc {
+      font-size: 14px;
+      line-height: 1.75;
+      color: #475569;
+    }
+
+    .tip {
+      margin-top: 10px;
+      background: #edf4ff;
+      border-left: 4px solid #3b82f6;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13px;
+      line-height: 1.7;
+      color: #334155;
+    }
+
+    .mini-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .tag {
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: #475569;
+    }
+
+    .section-title {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .selected-box {
+      background: #fff7ed;
+      border: 1px solid #fdba74;
+      color: #9a3412;
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 13px;
+      margin-bottom: 10px;
+      min-height: 42px;
+      display: flex;
+      align-items: center;
+    }
+
+    .code-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 12px;
+      overflow-x: auto;
+    }
+
+    pre {
+      margin: 0;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 13px;
+      line-height: 1.95;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .blank {
+      display: inline-block;
+      min-width: 135px;
+      max-width: 100%;
+      padding: 3px 8px;
+      margin: 2px 0;
+      border-radius: 9px;
+      border: 2px dashed #94a3b8;
+      background: #ffffff;
+      color: #64748b;
+      font-size: 12px;
+      vertical-align: middle;
+      cursor: pointer;
+    }
+
+    .blank.active {
+      border-color: #2563eb;
+      background: #eff6ff;
+      box-shadow: 0 0 0 3px rgba(37,99,235,0.15);
+      color: #1d4ed8;
+    }
+
+    .blank.filled {
+      border-style: solid;
+      color: #0f172a;
+    }
+
+    .blank.correct {
+      border-color: #16a34a;
+      background: #f0fdf4;
+    }
+
+    .blank.wrong {
+      border-color: #dc2626;
+      background: #fef2f2;
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 11px 8px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary { background: #2563eb; }
+    .btn-secondary { background: #64748b; }
+    .btn-warn { background: #f59e0b; }
+
+    .status {
+      margin-top: 10px;
+      min-height: 24px;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.6;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .option {
+      width: 100%;
+      text-align: left;
+      border: 2px solid #dbe3ee;
+      background: #f8fafc;
+      color: #111827;
+      border-radius: 14px;
+      padding: 12px;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 13px;
+      line-height: 1.55;
+      cursor: pointer;
+      word-break: break-word;
+    }
+
+    .option:active {
+      transform: scale(0.99);
+    }
+
+    .option:hover {
+      border-color: #60a5fa;
+      background: #eff6ff;
+    }
+
+    .option.used {
+      opacity: 0.45;
+      background: #e5e7eb;
+      border-color: #cbd5e1;
+    }
+
+    .analysis {
+      display: none;
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 12px;
+      background: #fefce8;
+      border: 1px solid #fde68a;
+      font-size: 13px;
+      line-height: 1.8;
+      color: #44403c;
+    }
+
+    .footer-tip {
+      margin-top: 8px;
+      font-size: 12px;
+      line-height: 1.7;
+      color: #64748b;
+    }
+
+    @media (max-width: 380px) {
+      .title { font-size: 18px; }
+      .desc { font-size: 13px; }
+      pre { font-size: 12px; }
+      .blank { min-width: 112px; font-size: 11px; }
+      .option { font-size: 12px; padding: 10px; }
+      .btn { font-size: 13px; padding: 10px 6px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="card">
+      <div class="title">算法拼凑题：十进制转八进制</div>
+      <div class="desc">
+        请从下方代码块中选出正确语句，补全“利用栈将十进制数转换为八进制”的算法。
+      </div>
+      <div class="tip">
+        操作方法：先点一个空位，再点下面一个代码块即可填入。<br>
+        再点一次已填空位，可将其清空重选。
+      </div>
+      <div class="mini-tags">
+        <span class="tag">适合手机操作</span>
+        <span class="tag">栈的应用</span>
+        <span class="tag">代码拼凑题</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-title">待完成算法</div>
+      <div class="selected-box" id="selectedBox">当前未选中空位，请先点击下方某个空位。</div>
+
+      <div class="code-box">
+<pre>void Conversion(int N)
+{
+    // 对于任意一个非负十进制数，打印输出与其等值的八进制数
+    <span class="blank" data-id="1">[空位1]</span>         
+    <span class="blank" data-id="2">[空位2]</span>
+    {
+        <span class="blank" data-id="3">[空位3]</span>
+        <span class="blank" data-id="4">[空位4]</span>
+    }
+
+    <span class="blank" data-id="5">[空位5]</span>
+    {
+        <span class="blank" data-id="6">[空位6]</span>
+        <span class="blank" data-id="7">[空位7]</span>
+    }
+    <span class="blank" data-id="8">[空位8]</span>
+}</pre>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="checkAnswer()">检查答案</button>
+        <button class="btn btn-secondary" onclick="resetGame()">清空重做</button>
+        <button class="btn btn-warn" onclick="toggleAnalysis()">查看思路</button>
+      </div>
+
+      <div class="status" id="status"></div>
+
+      <div class="analysis" id="analysisBox">
+        <strong>思路提示：</strong><br>
+        十进制转八进制采用“除 8 取余”的方法。<br>
+        每次先把 <code>N % 8</code> 的结果压入栈中，再令 <code>N = N / 8</code>。<br>
+        由于先得到的是低位，所以最后要把栈中的元素依次弹出输出，借助栈“后进先出”的特点，得到正确八进制数。
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-title">可选代码块（含干扰项）</div>
+      <div class="options-grid" id="options"></div>
+      <div class="footer-tip">
+        提示：注意区分 <code>%</code> 和 <code>/</code>，以及两个 <code>while</code> 的条件。不是所有代码块都会被用到。
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const answerKey = {
+      1: "InitStack(S);",
+      2: "while(N)",
+      3: "Push(S, N % 8);",
+      4: "N = N / 8;",
+      5: "while(!StackEmpty(S))",
+      6: "Pop(S, e);",
+      7: "cout << e;",
+      8: "// 算法结束"
+    };
+
+    const optionPool = [
+      "InitStack(S);",
+      "while(N)",
+      "Push(S, N % 8);",
+      "N = N / 8;",
+      "while(!StackEmpty(S))",
+      "Pop(S, e);",
+      "cout << e;",
+      "// 算法结束",
+
+      // 干扰项
+      "Push(S, N / 8);",
+      "N = N % 8;",
+      "while(StackEmpty(S))",
+      "Pop(S, N);",
+      "cout << N;",
+      "InitStack(N);",
+      "Push(e, S);",
+      "if(N)",
+      "while(N == 0)",
+      "cout << S;"
+    ];
+
+    let selectedBlank = null;
+    const userAnswer = {};
+
+    const optionsBox = document.getElementById("options");
+    const blanks = document.querySelectorAll(".blank");
+    const statusBox = document.getElementById("status");
+    const selectedBox = document.getElementById("selectedBox");
+    const analysisBox = document.getElementById("analysisBox");
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function renderOptions() {
+      optionsBox.innerHTML = "";
+      const shuffled = shuffle(optionPool);
+      shuffled.forEach(code => {
+        const btn = document.createElement("button");
+        btn.className = "option";
+        btn.textContent = code;
+        btn.dataset.code = code;
+        btn.onclick = () => chooseOption(code);
+        optionsBox.appendChild(btn);
+      });
+      refreshOptionState();
+    }
+
+    function refreshOptionState() {
+      const usedCodes = Object.values(userAnswer);
+      document.querySelectorAll(".option").forEach(opt => {
+        if (usedCodes.includes(opt.dataset.code)) {
+          opt.classList.add("used");
+        } else {
+          opt.classList.remove("used");
+        }
+      });
+    }
+
+    function updateSelectedHint() {
+      if (!selectedBlank) {
+        selectedBox.textContent = "当前未选中空位，请先点击下方某个空位。";
+      } else {
+        selectedBox.textContent = `当前选中：空位${selectedBlank}，请从下方选择合适的代码块。`;
+      }
+    }
+
+    blanks.forEach(blank => {
+      blank.addEventListener("click", () => {
+        const id = blank.dataset.id;
+
+        if (selectedBlank === id && userAnswer[id]) {
+          clearBlank(id);
+          selectedBlank = id;
+          blank.classList.add("active");
+          updateSelectedHint();
+          return;
+        }
+
+        blanks.forEach(b => b.classList.remove("active"));
+        blank.classList.add("active");
+        selectedBlank = id;
+        updateSelectedHint();
+      });
+    });
+
+    function clearBlank(id) {
+      delete userAnswer[id];
+      const blank = document.querySelector(`.blank[data-id="${id}"]`);
+      blank.textContent = `[空位${id}]`;
+      blank.classList.remove("filled", "correct", "wrong");
+      refreshOptionState();
+      statusBox.textContent = "";
+    }
+
+    function chooseOption(code) {
+      if (!selectedBlank) {
+        statusBox.style.color = "#c2410c";
+        statusBox.textContent = "请先点击一个空位，再选择代码块。";
+        return;
+      }
+
+      const existingId = Object.keys(userAnswer).find(k => userAnswer[k] === code);
+      if (existingId && existingId !== selectedBlank) {
+        statusBox.style.color = "#c2410c";
+        statusBox.textContent = "这个代码块已经被使用过了。";
+        return;
+      }
+
+      userAnswer[selectedBlank] = code;
+      const blank = document.querySelector(`.blank[data-id="${selectedBlank}"]`);
+      blank.textContent = code;
+      blank.classList.add("filled");
+      blank.classList.remove("correct", "wrong");
+      refreshOptionState();
+
+      const nextBlank = [...blanks].find(b => !userAnswer[b.dataset.id]);
+      blanks.forEach(b => b.classList.remove("active"));
+
+      if (nextBlank) {
+        nextBlank.classList.add("active");
+        selectedBlank = nextBlank.dataset.id;
+      } else {
+        selectedBlank = null;
+      }
+
+      updateSelectedHint();
+      statusBox.textContent = "";
+    }
+
+    function checkAnswer() {
+      const filledCount = Object.keys(userAnswer).length;
+      if (filledCount < 8) {
+        statusBox.style.color = "#c2410c";
+        statusBox.textContent = `还有 ${8 - filledCount} 个空位未完成。`;
+        return;
+      }
+
+      let correctCount = 0;
+      blanks.forEach(blank => {
+        const id = blank.dataset.id;
+        blank.classList.remove("correct", "wrong");
+        if (userAnswer[id] === answerKey[id]) {
+          blank.classList.add("correct");
+          correctCount++;
+        } else {
+          blank.classList.add("wrong");
+        }
+      });
+
+      if (correctCount === 8) {
+        statusBox.style.color = "#15803d";
+        statusBox.textContent = "全部正确！你已经成功拼出了算法。";
+      } else {
+        statusBox.style.color = "#dc2626";
+        statusBox.textContent = `答对 ${correctCount} / 8，请检查标红的空位。`;
+      }
+    }
+
+    function resetGame() {
+      Object.keys(userAnswer).forEach(k => delete userAnswer[k]);
+      blanks.forEach(blank => {
+        const id = blank.dataset.id;
+        blank.textContent = `[空位${id}]`;
+        blank.classList.remove("filled", "correct", "wrong", "active");
+      });
+      selectedBlank = null;
+      statusBox.textContent = "";
+      analysisBox.style.display = "none";
+      updateSelectedHint();
+      renderOptions();
+    }
+
+    function toggleAnalysis() {
+      analysisBox.style.display = analysisBox.style.display === "block" ? "none" : "block";
+    }
+
+    // 阻止双击缩放
+    let lastTouchEnd = 0;
+    document.addEventListener("touchend", function (event) {
+      const now = Date.now();
+      if (now - lastTouchEnd <= 300) {
+        event.preventDefault();
+      }
+      lastTouchEnd = now;
+    }, { passive: false });
+
+    renderOptions();
+    updateSelectedHint();
+  </script>
+</body>
+</html>
